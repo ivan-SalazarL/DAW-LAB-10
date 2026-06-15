@@ -1,0 +1,55 @@
+<div class="contenedor fade-in">
+  <h1>Ahorcado Ultimate</h1>
+  
+  <div class="header-info">
+    <div class="puntaje">🏆 Puntaje: {{ puntajeAcumulado }}</div>
+    <div class="tiempo" [class.peligro]="tiempoRestante <= 10">⏱ Tiempo: {{ tiempoRestante }}s</div>
+  </div>
+
+  <div class="configuracion">
+    <label>Categoría:
+      <select (change)="cambiarCategoria($event)">
+        <option *ngFor="let cat of getCategoriasKeys()" [value]="cat" [selected]="cat === categoriaSeleccionada">{{ cat }}</option>
+      </select>
+    </label>
+    <label>Dificultad:
+      <select (change)="cambiarNivel($event)">
+        <option *ngFor="let nivel of niveles" [value]="nivel" [selected]="nivel === nivelSeleccionado">{{ nivel }}</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="ahorcado">
+    <pre>{{ dibujosAhorcado[intentos > 6 ? 6 : intentos] }}</pre>
+  </div>
+
+  <div class="palabra">
+    <span *ngFor="let letra of palabraAdivinar" class="letra-oculta pop-in">
+      {{ letra }}
+    </span>
+  </div>
+
+  <div *ngIf="victoria" class="mensaje victoria bounce">
+    <h2>¡Felicidades! Has adivinado la palabra.</h2>
+  </div>
+
+  <div *ngIf="derrota" class="mensaje derrota shake">
+    <h2>¡Fin del juego! La palabra era: {{ palabraOculta }}</h2>
+  </div>
+
+  <div class="teclado" *ngIf="!victoria && !derrota">
+    <button 
+      *ngFor="let l of letras" 
+      (click)="ingresarLetra(l)" 
+      [disabled]="letrasUsadas.includes(l)"
+      [class.usada]="letrasUsadas.includes(l)">
+      {{ l }}
+    </button>
+  </div>
+
+  <div class="controles">
+    <button class="btn-reiniciar" (click)="iniciarJuego()">
+      Reiniciar Juego
+    </button>
+  </div>
+</div>
